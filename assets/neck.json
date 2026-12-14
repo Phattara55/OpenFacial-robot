@@ -1,0 +1,81 @@
+{
+ "limits": [
+  30.0,
+  14.0,
+  13.0
+ ],
+ "origin": [
+  0.0,
+  33.0,
+  0.0
+ ],
+ "floor": -246.0,
+ "base": [
+  "n_base",
+  "n_shell",
+  "n_retainer",
+  "bearingZ",
+  "nx_yaw"
+ ],
+ "rotor": [
+  "n_table",
+  "n_inner",
+  "n_tower_R",
+  "n_tower_L",
+  "nx_armZ",
+  "stopZ",
+  "nx_R",
+  "nx_L",
+  "bearingX_R",
+  "bearingX_L"
+ ],
+ "pitch": [
+  "n_cross",
+  "pivotX_R",
+  "pivotY_R",
+  "stopX_R",
+  "stopY_R",
+  "pivotX_L",
+  "pivotY_L",
+  "stopX_L",
+  "stopY_L"
+ ],
+ "head": [
+  "n_seat",
+  "bearingY_R",
+  "bearingY_L",
+  "nx_bolt0",
+  "nx_bolt1",
+  "nx_bolt2",
+  "nx_bolt3"
+ ],
+ "linkage": {
+  "upper_ball": [
+   45.0,
+   -36.0,
+   34.0
+  ],
+  "arm_axis": [
+   70.0,
+   -36.0,
+   -53.0
+  ],
+  "length": 87.0,
+  "radius": 25.0
+ },
+ "horns": [
+  "nx_arm_R",
+  "nx_arm_L"
+ ],
+ "rods": [
+  "nx_rod_R",
+  "nx_rod_L"
+ ],
+ "board": "C",
+ "gpio": [
+  "yaw",
+  "right_crank",
+  "left_crank"
+ ],
+ "note": "Yaw about Z then pitch about X then tilt about Y in the moving local frame. Servo signs require measurement."
+}

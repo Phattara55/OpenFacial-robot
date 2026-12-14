@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.wasm binary
+*.glb binary
+*.bin binary
+*.jpg binary
+*.png binary
+vendor/** -text
