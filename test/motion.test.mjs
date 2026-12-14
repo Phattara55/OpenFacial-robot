@@ -5,6 +5,7 @@ import {neutral, safeChannels, csv, parseMotion, seriesAt, solve} from '../kinem
 import {orientation,setNeck,neckDrive,crank} from '../neck.mjs';
 import {Mapping, Check, steps} from '../mirror/mapping.mjs';
 import {demoFrames} from '../mirror/demo.mjs';
+import {Capture} from '../mirror/capture.mjs';
 const asset=name=>readFileSync(new URL('../assets/'+name,import.meta.url));
 const layout=JSON.parse(asset('layout.json'));
 const frames=demoFrames();
@@ -82,4 +83,32 @@ test('coupled neck linkage retains the specified distance at every limit',()=>{
     assert.ok(Math.abs(Math.hypot(...top.map((n,i)=>n-bottom[i]))-87)<.001);
   }
   same(orientation(setNeck(neutral(),[70,30,-20])),[30,14,-13]);
+});
+test('capture uses a larger input to reacquire faces and avoids size oscillation',()=>{
+  const camera=new Capture();
+  assert.equal(camera.maxSide,704);
+  const sample={ok:1,span:.21};
+  assert.strictEqual(camera.sample(sample),sample);
+  assert.equal(camera.maxSide,448);
+  camera.sample({ok:1,span:.145});
+  assert.equal(camera.maxSide,448);
+  camera.sample({ok:1,span:.09});
+  assert.equal(camera.maxSide,704);
+  camera.sample(sample);
+  camera.sample({ok:0});
+  assert.equal(camera.maxSide,704);
+  camera.close();
+  assert.equal(camera.closed,true);
+});
+test('neutral calibration rejects a sustained open mouth or a moving head',()=>{
+  const model=new Mapping();
+  const face=(yaw,lipGap)=>({ok:1,scores:{ok:1,yaw,pitch:0,roll:0,lipGap,lipSpan:.52}});
+  for(let t=10;t<710;t+=100)model.input(face(0,.25),t);
+  assert.match(model.centre(720),/Relax/);
+  model.reset();
+  for(let t=10;t<710;t+=100)model.input(face(t/20,0),t);
+  assert.match(model.centre(720),/still/);
+  model.reset();
+  for(let t=10;t<710;t+=100)model.input(face(5,0),t);
+  assert.equal(model.centre(720),'');
 });

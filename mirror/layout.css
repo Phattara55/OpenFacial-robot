@@ -237,3 +237,11 @@ body:has(.full) .smallhint{display:none}
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important}
 }
+
+#onPhone{gap:6px;padding-inline:10px}
+#phoneHelp{max-width:408px}
+#phoneHelp p{font-size:14px;line-height:1.55;text-align:center}
+#phoneHelp img{display:block;margin:12px auto;max-width:100%;height:auto}
+#phoneHelp a{color:var(--violet);text-underline-offset:3px;overflow-wrap:anywhere}
+#phoneHelp .note{font-size:13px;margin-top:18px}
+@media(max-width:860px){#onPhone{display:none}}

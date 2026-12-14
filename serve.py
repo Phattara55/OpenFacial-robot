@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 EXTENSIONS = {
     '.mjs':'text/javascript', '.js':'text/javascript', '.wasm':'application/wasm',
     '.glb':'model/gltf-binary', '.bin':'application/octet-stream',
-    '.task':'application/octet-stream', '.svg':'image/svg+xml',
+    '.task':'application/octet-stream', '.svg':'image/svg+xml', '.png':'image/png',
     '.css':'text/css', '.html':'text/html', '.json':'application/json'
 }
 

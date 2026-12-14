@@ -15,7 +15,9 @@ Try facial motion on an expressive 3D robot head with a moving neck. Mirror a we
 5. Drag the 3D head to orbit, zoom with a wheel or pinch, or expand the two views. **35 channels** shows the individual controls. Turn **Follow** off to isolate facial motion.
 6. Choose **Record motion**, then stop it. Open **Takes** to replay, export or reopen a CSV. Select **Stop camera** when finished.
 
-On an iPhone, open the HTTPS app link directly in Safari and use the front camera. On a computer, use a current browser with WebGL 2 and graphics acceleration. Camera access needs browser permission and a [secure context such as HTTPS or localhost](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia). If 3D fails, the app switches to a simplified motion diagram.
+On a computer, select **Open on phone** and scan the QR code, or open the HTTPS app link directly on your phone. The phone runs its own session. The QR code contains only the public URL. For an iPhone, try Safari and the front camera.
+
+Use a current browser with WebGL 2 and graphics acceleration. Camera access needs browser permission and a [secure context such as HTTPS or localhost](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia). If 3D fails, the app switches to a simplified motion diagram.
 
 | Muscles | Skull | Neck |
 | :---: | :---: | :---: |

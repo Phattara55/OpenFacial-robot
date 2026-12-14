@@ -14,6 +14,7 @@
   <div class="brand"><img width="38" height="38" src="./mirror/brand.svg" alt="">OpenFacial<span>robot</span></div>
   <nav aria-label="Studio">
     <div class="private" title="Camera frames stay on this device"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> On device</div>
+    <button type="button" id="onPhone" aria-label="Open on phone" title="Open on phone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.4"/><path d="M10.7 18.5h2.6"/></svg><span>Open on phone</span></button>
     <button id="takes" aria-label="Takes" title="Takes"><svg class="ico" aria-hidden="true"><use href="#i-takes"/></svg><span>Takes</span><span id="count" hidden>0</span></button>
     <button type="button" id="settings" title="Settings" aria-label="Settings" class="icon" ><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg></button><button type="button" id="help" title="Quick guide" aria-label="Quick guide" class="icon" ><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg></button>
   </nav>
@@ -97,6 +98,14 @@
   <div id="toast" role="status" hidden></div>
   <noscript>Enable JavaScript to run the local camera preview.</noscript>
 </main>
+<dialog id="phoneHelp" aria-labelledby="phone-title">
+  <div class="dh"><h2 id="phone-title">Open on your phone</h2><button type="button" aria-label="Close" class="icon dismiss"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p>Use your phone camera to scan the code, then open the link in Safari or Chrome.</p>
+  <img width="232" height="232" src="./mirror/open-phone.png" alt="QR code to open the public OpenFacial robot app">
+  <p><a href="https://phattara55.github.io/OpenFacial-robot/" rel="noreferrer" target="_blank">phattara55.github.io/OpenFacial-robot/</a></p>
+  <p class="note">This opens a separate session on your phone. No camera feed or motion is sent between devices.</p>
+  <div class="actions"><button class="primary dismiss">Done</button></div>
+</dialog>
 <dialog id="prefs" aria-labelledby="prefs-title"><div class="dh"><h2 id="prefs-title">Settings</h2><button type="button" id="prefsHide" title="Close" aria-label="Close" class="icon dismiss" ><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <label class="setting" for="selfie"><span><b>Mirror live camera</b><small>Show the same direction in both views.</small></span><input id="selfie" type="checkbox" class="switch" checked></label>
   <label class="setting" for="nodes"><span><b>Face landmarks</b><small>Draw the tracked eyes, brows, nose and mouth.</small></span><input id="nodes" type="checkbox" class="switch" checked></label>

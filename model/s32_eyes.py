@@ -87,12 +87,14 @@ def aperture_parts(s):
     return {n+('_L' if s==1 else '_R'):m.translate(c) for n,m in [
         ('iris',iris),('pupil',pupil),('glint',glint)]}
 def pose_issues(yaw,elev,blink,log=False):
-    from interference import clashes
+    """Return positive-volume part overlaps for a single eye, in cubic mm."""
+    from itertools import combinations
     objs=assemble_eye(1,yaw,elev,blink)
     probs=[]
-    for k1,k2,v in clashes(objs):
+    for k1,k2 in combinations(objs,2):
+        q=objs[k1]^objs[k2]
+        v=q.volume()
         if v>1e-4:
-            q=objs[k1]^objs[k2]
             bb=(np.array(q.bounding_box()).reshape(2,3)-cent(1)).round(2)
             probs.append((k1,k2,round(v,4),bb.tolist()))
     if log:print('Pose',yaw,elev,blink,probs)

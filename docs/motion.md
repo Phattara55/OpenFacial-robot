@@ -2,7 +2,7 @@
 
 ## From a frame to the head
 
-1. The browser reads a camera track with audio disabled, or decodes a local video URL. A worker accepts one frame at a time. A main-thread path is available on browsers without the worker features.
+1. The browser reads a camera track with audio disabled, or decodes a local video URL. It downsizes only the tracker input. The long side is capped at 704 pixels during acquisition and 448 pixels for a close face. A worker accepts one frame at a time. A main-thread path is available on browsers without the worker features. The live fps figure counts tracker results received over the last second. The render and recording rates can differ.
 2. [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js) supplies points, expression weights and a facial transformation matrix for one face. The overlay shows a selection of the 478 points. Lip opening and width are normalized by eye span. The first valid orientation becomes the head origin.
 3. [Mapping](../mirror/mapping.mjs) and [kinematics](../kinematics.mjs) combine the expression weights and mouth geometry, compensate for a neutral sample and smooth the targets. Separate left and right values preserve asymmetric motion. Opposing pulls have priority rules. After face loss the simulated head settles back to rest.
 4. [Stage](../stage.mjs) applies the jaw hinge, eyeball gimbals, lids and 25 displacement fields. [Skin corrections](../release.mjs) help close the lip seam, gather the mouth and adjust folds. The [muscle map](../model/muscle-map.csv) names each mechanical analogue and its intended action. These are nominal design values.

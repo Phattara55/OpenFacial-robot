@@ -30,7 +30,7 @@ export class Mapping {
     this.valid=true;this.lastValid=now;
     const c=solve(raw,this.zero);
     this.history.push({now,angles,c});
-    this.history=this.history.filter(p=>now-p.now<900);
+    this.history=this.history.filter(p=>now-p.now<1000);
     this.target=this.scale(c);
     return true;
   }
@@ -45,8 +45,8 @@ export class Mapping {
     }));
   }
   centre(now){
-    const h=this.history.filter(p=>now-p.now<700);
-    if(!this.valid||h.length<3||now-h.at(-1).now>260)return 'Keep your face in view for a second, then try again.';
+    const h=this.history.filter(p=>now-p.now<850);
+    if(!this.valid||h.length<3||now-h.at(-1).now>375)return 'Keep your face in view for a second, then try again.';
     const zero=h[0].angles.map((_,i)=>mid(h.map(p=>p.angles[i])));
     const baseline=h[0].c.map((_,i)=>mid(h.map(p=>p.c[i])));
     if(Math.max(...[0,3,11,5,13,2,10].map(i=>baseline[i]))>.48)return 'Relax your mouth and look ahead with both eyes open.';

@@ -84,6 +84,7 @@ function clearSource(keepCheck=false){
   view.reset();view.resize();
   view.ctx.fillStyle='#eae6eb';view.ctx.fillRect(0,0,view.canvas.width,view.canvas.height);
   samples=[];pose=neutral();model.reset();calibrated=false;framePending=0;
+  sluggish=0;rig?.economy(false);
   isValid=false;lastSent=lastPoseTime=0;seenFrame=-1;takeMS=0;playingTake=false;activeTake=null;
   dirty=true;sourceName='';waitingFor='';
   $('speed').value='1';video.playbackRate=1;video.muted=true;video.loop=looping;
@@ -188,6 +189,9 @@ function trackFrame(now){
     }
     if(before!==isValid)state();
     if(check)advance(t,isValid);
+    // Pick up the newest frame as soon as the worker finishes. Direct inference
+    // stays on the display clock so it cannot starve input and drawing.
+    if(mode==='camera'&&track?.method==='worker')trackFrame(performance.now());
   }).catch(()=>{if(id===epoch)failure(explain(Error('tracker'),mode))});
 }
 function togglePlay(){
@@ -422,7 +426,7 @@ function events(){
       drawLibrary();$('takeList').prepend(m);
     }
   };
-  for(const [b,id]of [['channels','allValues'],['settings','prefs'],['help','docs']])$(b).onclick=()=>$(id).showModal();
+  for(const [b,id]of [['channels','allValues'],['settings','prefs'],['help','docs'],['onPhone','phoneHelp']])$(b).onclick=()=>$(id).showModal();
   for(const b of all('.dismiss'))b.onclick=()=>b.closest('dialog').close();
   for(const d of all('dialog'))d.onclick=e=>{
     if(e.target!==d)return;
